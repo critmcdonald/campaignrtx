@@ -2,9 +2,10 @@
 .Rhistory
 .RData
 .httr-oauth
-.DS_Store
 .quarto
 data-cf-raw/
 data-cf-parquet/
+.DS_Store
+Thumbs.db
 quarto/*.html
 quarto/*_files/

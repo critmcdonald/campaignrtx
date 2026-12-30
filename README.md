@@ -62,6 +62,12 @@ Deletes `data-cf-raw` to free up disk space, **without asking first**. Your
 Parquet files are not affected. If the folder contains anything other than raw
 files, the folder and those other items are kept.
 
+### `cf_gitignore()`
+
+If your project uses Git, run this once before committing. It adds `data-cf-raw`
+and `data-cf-parquet` to your `.gitignore` file if they aren't already there. If
+there is no `.gitignore` file, it asks whether to create one.
+
 ### Replacing existing files
 
 If their destination folder already contains files, `cf_download()` and
