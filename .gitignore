@@ -4,6 +4,7 @@
 .httr-oauth
 .DS_Store
 .quarto
-data-cf-raw/*
-
-data-cf-parquet/*
+data-cf-raw/
+data-cf-parquet/
+quarto/*.html
+quarto/*_files/

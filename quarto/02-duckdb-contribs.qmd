@@ -1,0 +1,76 @@
+---
+title: "Query contributions with DuckDB"
+format:
+  html:
+    embed-resources: true
+---
+
+Contributions are split across many `contribs_*` files. DuckDB queries them as
+one table without loading them all into memory. Run `cf_download()` and
+`cf_parquet()` from the project folder first.
+
+The pattern leaves out `cont_ss` and `cont_t` on purpose. Those hold special
+session and pre-election reports, which are supposed to be reported again in
+the regular filings, so including them could count contributions twice.
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)
+
+con <- DBI::dbConnect(duckdb::duckdb())
+contribs <- tbl(
+  con,
+  "read_parquet('../data-cf-parquet/contribs_*.parquet')"
+)
+```
+
+## How many contributions are there?
+
+```{r}
+#| label: rows
+contribs |>
+  summarize(
+    rows = n(),
+    first = min(contributionDt, na.rm = TRUE),
+    last = max(contributionDt, na.rm = TRUE)
+  ) |>
+  collect()
+```
+
+## Which records are superseded?
+
+`infoOnlyFlag` marks records replaced by a later report.
+
+```{r}
+#| label: superseded
+contribs |> count(infoOnlyFlag) |> collect()
+```
+
+## Who raised the most in 2026?
+
+Superseded records are left out.
+
+```{r}
+#| label: top-filers
+contribs |>
+  filter(
+    contributionDt >= as.Date("2026-01-01"),
+    contributionDt <= as.Date("2026-12-31"),
+    coalesce(infoOnlyFlag, "N") != "Y"
+  ) |>
+  summarize(
+    contributions = n(),
+    total = sum(contributionAmount, na.rm = TRUE),
+    .by = c(filerIdent, filerName)
+  ) |>
+  arrange(desc(total)) |>
+  head(20) |>
+  collect() |>
+  knitr::kable(format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: disconnect
+DBI::dbDisconnect(con)
+```

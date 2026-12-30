@@ -1,0 +1,44 @@
+---
+title: "Read a file with nanoparquet"
+format:
+  html:
+    embed-resources: true
+---
+
+Reads one Parquet file into memory. This suits the smaller files, such as the
+filer index. Run `cf_download()` and `cf_parquet()` from the project folder
+first.
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)
+library(nanoparquet)
+
+data_dir <- "../data-cf-parquet"
+```
+
+## Check the file without loading it
+
+```{r}
+#| label: info
+filers_path <- file.path(data_dir, "filers.parquet")
+
+read_parquet_info(filers_path) |> select(num_rows, num_cols)
+```
+
+## Read it
+
+```{r}
+#| label: read
+filers <- read_parquet(filers_path)
+
+filers |> select(1:10) |> glimpse()
+```
+
+## Count filers by type
+
+```{r}
+#| label: count
+filers |> count(filerTypeCd, sort = TRUE)
+```
