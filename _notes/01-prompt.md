@@ -1,4 +1,4 @@
-CampaignRtx prompt
+campaignrtx prompt
 
 I want to build an R package that updates and processes Texas Campaign Finance database data, which can be found at the link "Downloadable Database ZIP File" on [this page](https://www.ethics.texas.gov/data-reports/campaign-finance/downloadable-database/).
 
