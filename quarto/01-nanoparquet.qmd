@@ -14,9 +14,19 @@ first.
 #| message: false
 library(dplyr)
 library(nanoparquet)
+library(campaignrtx)
 
 data_dir <- "../data-cf-parquet"
 ```
+
+
+Update the data. I'll comment this once it is done.
+
+```{r}
+# cf_download()
+# cf_parquet()
+```
+
 
 ## Check the file without loading it
 
