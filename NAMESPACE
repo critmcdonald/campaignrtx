@@ -2,4 +2,5 @@
 
 export(cf_clean)
 export(cf_download)
+export(cf_gitignore)
 export(cf_parquet)

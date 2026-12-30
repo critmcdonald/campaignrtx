@@ -67,7 +67,8 @@ contribs |>
   arrange(desc(total)) |>
   head(20) |>
   collect() |>
-  knitr::kable(format.args = list(big.mark = ","))
+  # knitr::kable(format.args = list(big.mark = ","))
+  tibble()
 ```
 
 ```{r}
