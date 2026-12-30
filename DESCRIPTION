@@ -1,16 +1,23 @@
 Package: campaignrtx
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Prepares Texas Campaign Finance Data
 Version: 0.1.0
-Authors@R: c(
-    person(
-      "Jane", "Doe",
-      email = "jane@example.com",
-      role = c("aut", "cre")
-    )
-  )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
-License: What license is it under?
+Authors@R:
+    person("Christian", "McDonald", , "christian@cmcdonald.com", role = c("aut", "cre"))
+Description: Downloads and updates the Texas Ethics Commission campaign
+    finance database and converts its files to 'Parquet'.
+License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
+Imports:
+    cli,
+    curl,
+    nanoparquet,
+    ps,
+    readr,
+    rlang,
+    zip
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

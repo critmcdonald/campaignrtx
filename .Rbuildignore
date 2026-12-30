@@ -1,3 +1,11 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^AGENTS\.md$
+^\.github$
+^\.agents$
+^_notes$
+^data-cf-raw$
+^data-cf-parquet$
+^LICENSE\.md$
+^[.]?air[.]toml$
+^\.vscode$
