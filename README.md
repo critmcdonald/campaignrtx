@@ -14,17 +14,6 @@ Install the package from GitHub with [pak](https://pak.r-lib.org/):
 pak::pak("critmcdonald/campaignrtx")
 ```
 
-### While the repository is private
-
-You need access to the repository and a GitHub personal access token saved on
-your computer. If you don't have a token set up:
-
-```r
-# install.packages(c("usethis", "gitcreds"))
-usethis::create_github_token() # opens GitHub to create a token
-gitcreds::gitcreds_set()       # paste the token here to save it
-```
-
 Then install the package as shown above.
 
 ## Usage
