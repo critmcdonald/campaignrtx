@@ -2,10 +2,10 @@
 
 ## Repository overview
 
-**campaignrtx** — What the Package Does (Title Case)
+**campaignrtx** — Prepares Texas Campaign Finance Data
 
-More about what it does (maybe more than one line).
-    Continuation lines should be indented.
+Allows user to download/update the Texas Campaign Finance database
+    and convert the files to parquet.
 
 ### Overall structure
 
