@@ -17,7 +17,7 @@ test_that("converts every csv with types from the record layout", {
       "100000002,00000001,,,,NA"
     ),
     b.CSV = c("filerIdent", "00000001"),
-    ReadMe.txt = "ignored"
+    ReadMe.txt = "not converted"
   )
   out <- file.path(withr::local_tempdir(), "parquet")
 
@@ -34,6 +34,41 @@ test_that("converts every csv with types from the record layout", {
 
   schema <- nanoparquet::read_parquet_schema(paths[[1]])
   expect_equal(schema$type[schema$name == "loanInfoId"], "INT64")
+})
+
+test_that("copies txt files, replacing old copies", {
+  raw <- local_raw(a.csv = c("x", "1"), ReadMe.txt = "new", B.TXT = "b")
+  out <- withr::local_tempdir()
+  writeLines("old", file.path(out, "ReadMe.txt"))
+  file.create(file.path(out, "mine.txt"))
+
+  paths <- quiet_parquet(raw, out, overwrite = TRUE)
+
+  expect_equal(basename(paths), "a.parquet")
+  expect_setequal(
+    list.files(out),
+    c("a.parquet", "B.TXT", "mine.txt", "ReadMe.txt")
+  )
+  expect_equal(readLines(file.path(out, "ReadMe.txt")), "new")
+  expect_true(file.exists(file.path(raw, "ReadMe.txt")))
+})
+
+test_that("leaves txt files alone if both folders are the same", {
+  raw <- local_raw(a.csv = c("x", "1"), ReadMe.txt = "hi")
+  quiet_parquet(raw, raw, overwrite = TRUE)
+  expect_equal(readLines(file.path(raw, "ReadMe.txt")), "hi")
+})
+
+test_that("errors if a txt file can't be copied", {
+  raw <- local_raw(a.csv = c("x", "1"), ReadMe.txt = "hi", b.txt = "b")
+  out <- withr::local_tempdir()
+  # A folder of the same name blocks the copy, but only when file.copy() is
+  # given several files. It would copy a single file into the folder.
+  dir.create(file.path(out, "ReadMe.txt"))
+  expect_error(
+    suppressWarnings(quiet_parquet(raw, out, overwrite = TRUE)),
+    "Can't copy"
+  )
 })
 
 test_that("handles a csv with a header and no rows", {

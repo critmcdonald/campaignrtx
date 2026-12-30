@@ -18,7 +18,8 @@ exist.}
 
 \item{overwrite}{What to do if `parquet_dir` already contains files. `NULL`,
 the default, asks. `TRUE` replaces them without asking, and `FALSE` stops
-without changing them. Only `.parquet` files are removed.}
+without changing them. Only `.parquet` files are removed, and only `.txt`
+files with the same name as one in `raw_dir` are replaced.}
 }
 \value{
 The paths of the Parquet files, invisibly, or `NULL` if you choose
@@ -26,7 +27,8 @@ The paths of the Parquet files, invisibly, or `NULL` if you choose
 }
 \description{
 Converts each `.csv` file in `raw_dir` to a Parquet file of the same name in
-`parquet_dir`.
+`parquet_dir`. Any `.txt` files, such as the Texas Ethics Commission's
+documentation, are copied there unchanged.
 }
 \details{
 Column types follow the Texas Ethics Commission's record layout, so they are

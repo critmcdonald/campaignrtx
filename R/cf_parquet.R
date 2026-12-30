@@ -1,7 +1,8 @@
 #' Convert the raw campaign finance files to Parquet
 #'
 #' Converts each `.csv` file in `raw_dir` to a Parquet file of the same name in
-#' `parquet_dir`.
+#' `parquet_dir`. Any `.txt` files, such as the Texas Ethics Commission's
+#' documentation, are copied there unchanged.
 #'
 #' Column types follow the Texas Ethics Commission's record layout, so they are
 #' the same in every file: `*Dt` columns are dates, `*Amount` columns are
@@ -13,7 +14,8 @@
 #'   exist.
 #' @param overwrite What to do if `parquet_dir` already contains files. `NULL`,
 #'   the default, asks. `TRUE` replaces them without asking, and `FALSE` stops
-#'   without changing them. Only `.parquet` files are removed.
+#'   without changing them. Only `.parquet` files are removed, and only `.txt`
+#'   files with the same name as one in `raw_dir` are replaced.
 #'
 #' @returns The paths of the Parquet files, invisibly, or `NULL` if you choose
 #'   not to replace existing files.
@@ -55,8 +57,25 @@ cf_parquet <- function(
     csv_to_parquet(csvs[[i]], parquets[[i]])
   }
 
+  txts <- list.files(raw_dir, "\\.txt$", full.names = TRUE, ignore.case = TRUE)
+  # There's nothing to copy if both folders are the same.
+  if (normalizePath(raw_dir) == normalizePath(parquet_dir)) {
+    txts <- character()
+  }
+  copied <- file.copy(
+    txts,
+    file.path(parquet_dir, basename(txts)),
+    overwrite = TRUE
+  )
+  if (!all(copied)) {
+    cli::cli_abort(
+      "Can't copy {.file {basename(txts)[!copied]}} to {.path {parquet_dir}}."
+    )
+  }
+
   cli::cli_inform(c(
-    "v" = "Converted {length(csvs)} file{?s} to {.path {parquet_dir}}."
+    "v" = "Converted {length(csvs)} file{?s} to {.path {parquet_dir}}.",
+    "v" = if (length(txts) > 0) "Copied {length(txts)} {.file .txt} file{?s}."
   ))
   invisible(parquets)
 }
